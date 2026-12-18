@@ -1,0 +1,25 @@
+{
+  "scope": "v39 x4: board-independent endpoint wrapper (Gen1 x4), TLP/BAR/Wishbone/AXI control, multi-DWORD read completions, SCN1 fenced DMA write port; no verified pins or physical acceptance",
+  "generator_sha256": "a7d5da481412e9720c9ace0be9de003a7e858dbfe922f6d11b3d3efb8d899998",
+  "dependencies": [
+    {
+      "repo": "m-labs/migen",
+      "sha": "e19524c963a8342952840983047557707fbe0b6a",
+      "license": "BSD-2-Clause",
+      "source": "/opt/mcpu-pcie-bringup-v1/build-deps/migen"
+    },
+    {
+      "repo": "enjoy-digital/litex",
+      "sha": "9f322608c25742ddef97e194680b5d3531f1fe82",
+      "license": "BSD-2-Clause",
+      "source": "/opt/mcpu-pcie-bringup-v1/build-deps/litex"
+    },
+    {
+      "repo": "enjoy-digital/litepcie",
+      "sha": "86ff56ee0dc34ce9d8fd5142c1f185ca5b7ca42b",
+      "license": "BSD-2-Clause",
+      "source": "/opt/mcpu-pcie-bringup-v1/build-deps/litepcie"
+    }
+  ],
+  "verilog_sha256": "6bb013446e6fdb639bc3083805a753b6ccb6fc3b777ff04451f2db2bf77fed0e"
+}

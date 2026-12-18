@@ -1,0 +1,20 @@
+# local environment
+scripts/env.sh
+# build outputs
+out/
+target/
+__pycache__/
+*.pyc
+*.bit
+*.mcs
+*.bin
+*.prm
+*.dcp
+*.xci
+*.jou
+*.log
+sim/work-*/
+# observer netlists: download separately (see README)
+data/observers-transplant.json
+data/rx-probe-segmented-mapped.json
+data/x4-probe-mapped.json
