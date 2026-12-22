@@ -11,7 +11,7 @@ and Rust host tools for tests and benchmarks.
 | Build | State |
 |---|---|
 | **Gen1 x1** (default, `LANES=1`) | **Working in hardware**, on a PC under Windows 11 (tested 2026-12-08). MMIO and DMA tests pass. |
-| **Gen1 x4** (`LANES=4`) | **Built and audited offline. Not yet tested in hardware.** Meets timing on seed 14; all audits pass. |
+| **Gen1 x4** (`LANES=4`) | **Links at Gen1 x4 in hardware** (2026-12-22, first try, no PCIe errors). DMA throughput not yet measured. Meets timing on seed 14. |
 
 Gen1 x1 results (details in `results/`):
 - C11 command replays are byte-identical to the reference: 1281/1281, 1597/1597 and 1089/1089 commands (about 135 µs per command).
@@ -63,7 +63,7 @@ produced the same configuration frames, bit for bit, as the hardware-tested imag
 differed. All audits matched: GTX 294 OK, PCIE_2_1 773 OK, 372 PCIe input delays.
 (That check was made before the `LANES` switch was added. The x1 path is meant to be unchanged; rerun it to confirm.)
 
-### Gen1 x4 variant (untested in hardware)
+### Gen1 x4 variant (links in hardware; DMA speed not yet measured)
 Set `LANES=4` (in `env.sh` or the environment) and use a separate `OUT` directory:
 1. `vivado -mode batch -source gen/make-pcie-ip.tcl -tclargs $OUT/ipgen 4` (x4 IP; differs from x1 only in link width).
 2. `LANES=4 bash scripts/build.sh`. This writes `$OUT/mcpu-k7-pcie-x4.bit`. `env.example.sh` defaults to seed 14,
@@ -81,7 +81,9 @@ Offline evidence for x4: all clocks pass timing on seed 14 (estimated maximum: p
 Vivado x4 reference on all four lanes, apart from two expected differences (one already present in the working x1 build,
 and the unused QPLL filter).
 
-Still to do in hardware: flash it, cold boot, check the negotiated width (x4, or fallback to x1), measure DMA throughput.
+Hardware result (2026-12-22, see `results/x4-link-20261222.md`): flashed, then after a PC restart the card linked at
+**Gen1 x4**. Windows and the on-chip probe both report width 4, no lane reversal and no PCIe errors. Still to do:
+measure DMA throughput at x4 (x1 reaches about 141 MB/s).
 
 ### Observer netlists
 The build transplants three pre-synthesized JTAG debug observers into the design. Their Yosys netlists are large

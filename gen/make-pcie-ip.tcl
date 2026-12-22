@@ -1,6 +1,6 @@
 # Generate (not synthesize) the pcie_7x IP "pcie_s7" with your own Vivado.
 # usage: vivado -mode batch -source gen/make-pcie-ip.tcl -tclargs <OUTDIR> [LANES]
-#   LANES = 1 (default, hardware-tested) or 4 (Gen1 x4 variant, untested in hardware).
+#   LANES = 1 (default, hardware-tested) or 4 (Gen1 x4 variant, links in hardware; DMA speed not yet measured).
 # Result: <OUTDIR>/mcpu_gen1.gen/sources_1/ip/pcie_s7   (point $IPGEN there)
 # Use a different OUTDIR for each lane count.
 set out [lindex $argv 0]

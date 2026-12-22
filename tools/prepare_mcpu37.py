@@ -6,7 +6,7 @@ link-only endpoint); the existing clk50 BUFG (C11's clock) is reused as the 50 M
 the four-lane observer gets lanes 1-3 tied to 0.
 LANES=4 (environment, default 1) prepares the Gen1 x4 variant ("v39"): lane i is placed on
 GTXE2_CHANNEL_X0Y(3-i) with the same refclk / selector / lock-detect plumbing per lane. The x4
-observer stays on lane 0. The x4 variant is built and audited offline but untested in hardware.
+observer stays on lane 0. The x4 variant links at Gen1 x4 in hardware (2026-12-22).
 usage: [LANES=1|4] prepare_mcpu37.py OUTDIR"""
 from pathlib import Path
 import os

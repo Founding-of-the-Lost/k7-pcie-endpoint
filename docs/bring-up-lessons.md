@@ -101,8 +101,9 @@ Other board notes:
 - Disable the card in Device Manager (`pnputil /disable-device`) before reloading the FPGA, so Windows does not
   see the device vanish while the driver is using it.
 
-## Gen1 x4 (variant, untested in hardware)
+## Gen1 x4 (variant, links in hardware)
 The x4 build needed only mechanical changes on top of the x1 fixes: four lanes in the generator and the Vivado IP
 recipe, pins for lanes 1-3, per-lane placement and selector hand-routing, and the user clock kept at 125 MHz
 (LiteX's table used 250 MHz for x4, which is the Gen2 value). The same 372 input delays apply.
-Offline it meets timing on seed 14 and passes all audits. See the README for its status.
+Offline it meets timing on seed 14 and passes all audits. On 2026-12-22 it linked at Gen1 x4 on the first hardware
+try (results/x4-link-20261222.md).
