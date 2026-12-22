@@ -2,7 +2,7 @@
 # Full build: synth -> prepare -> place/route (seeds) -> assemble (selector fix, IBUF normalize, PCIe input
 # delays) -> audits -> fast-boot bitstream.   usage: scripts/build.sh [env.sh]
 # LANES=1 (default): Gen1 x1, the hardware-tested build.
-# LANES=4: Gen1 x4 variant. Links at Gen1 x4 in hardware (2026-12-22); DMA speed not yet measured.
+# LANES=4: Gen1 x4 variant. Hardware-tested 2026-12-22: links at x4, all tests pass.
 # Optional: SKIP_SYNTH=1 reuses $OUT/endpoint-hybrid-mapped.json; USE_SEED=N assembles an already routed seed.
 set -e
 source "${1:-$(dirname "$0")/env.sh}"
