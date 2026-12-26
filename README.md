@@ -11,7 +11,8 @@ and Rust host tools for tests and benchmarks.
 | Build | State |
 |---|---|
 | **Gen1 x1** (default, `LANES=1`) | **Working in hardware**, on a PC under Windows 11 (tested 2026-12-08). MMIO and DMA tests pass. |
-| **Gen1 x4** (`LANES=4`) | **Works in hardware** (2026-12-22): links at x4, all tests pass including DMA. MMIO about 1.2x faster than x1; DMA speed unchanged (limited by the card's engine, not the link). Seed 14. |
+| **Gen1 x4** (`LANES=4`) | **Works in hardware** (2026-12-22): links at x4, all tests pass including DMA. MMIO about 1.2x faster than x1. Seed 14. |
+| **DMA engine v2** (current `rtl/mcpu_scan.v`) | **Works in hardware in the x4 build** (2026-12-24): all tests and a 50x DMA soak pass; a full 256 KB DMA copy takes ~0.98 ms (~268 MB/s, 2.7x faster than the old engine). Not yet run in an x1 build. |
 
 Gen1 x1 results (details in `results/`):
 - C11 command replays are byte-identical to the reference: 1281/1281, 1597/1597 and 1089/1089 commands (about 135 µs per command).
@@ -82,8 +83,12 @@ Vivado x4 reference on all four lanes, apart from two expected differences (one 
 and the unused QPLL filter).
 
 Hardware result (2026-12-22, see `results/x4-link-20261222.md`): the card links at **Gen1 x4** with no PCIe errors,
-and every test passes, including DMA. MMIO is about 1.2x faster than x1. DMA speed is unchanged at about 96 MB/s
-because the card's DMA engine, not the link, is the limit. A faster engine is the next step for using the x4 bandwidth.
+and every test passes, including DMA. MMIO is about 1.2x faster than x1. DMA speed was unchanged at about 96 MB/s
+because the card's DMA engine, not the link, was the limit.
+
+DMA engine v2 (2026-12-24, see `results/x4-dma2-20261224.md`): same registers and fence rules, but it reads 64 bits
+per cycle and fills the next burst while sending the last. With it, the x4 build passes every test and a 50x DMA soak,
+and a full 256 KB DMA copy drops from ~2.7 ms to ~0.98 ms (~268 MB/s). The engine is still the limit, not the link.
 
 ### Observer netlists
 The build transplants three pre-synthesized JTAG debug observers into the design. Their Yosys netlists are large
@@ -117,7 +122,7 @@ Compare the SHA-256 of the output with `verilog_sha256` in the matching `GENERAT
 | `data/` | Hand-made FASM fixes, the PCIe input-delay reference set, recorded C11 campaigns. |
 | `sim/` | RTL testbenches (xsim) and LiteX-level TLP / DMA-port simulations (Python). |
 | `host/` | Rust host tools (`mcpu-scan`, benchmarks) and the C11 golden model. Needs the driver. |
-| `results/` | Hardware results and benchmark data for the tested x1 build. |
+| `results/` | Hardware results and benchmark data (x1, x4, and x4 with DMA engine v2). |
 | `docs/bring-up-lessons.md` | What the open flow needed to make PCIe work on this board, and board facts. |
 
 ## Lessons in short

@@ -126,7 +126,8 @@ mod card {
             }
             c
         }
-        /// v36: wait for the sequence word of the operation just started (spin ~50 us, then 1 ms sleeps).
+        /// Wait for the sequence word of the operation just started. Spins (yielding) for up to 20 ms, then falls
+        /// back to 1 ms sleeps. (v36-v39 slept after 50 us, which rounded every DMA up to the 1 ms timer tick.)
         fn dma_wait(&mut self) {
             let want = self.dma_seq;
             let t = std::time::Instant::now();
@@ -143,8 +144,10 @@ mod card {
                 }
                 let el = t.elapsed();
                 assert!(el.as_secs() < 2, "DMA sequence {want} never arrived (raw {raw:#x}); card status {:#x}", self.r(0x44c));
-                if el.as_micros() > 50 {
+                if el.as_millis() > 20 {
                     std::thread::sleep(std::time::Duration::from_millis(1));
+                } else {
+                    std::thread::yield_now();
                 }
             }
         }
